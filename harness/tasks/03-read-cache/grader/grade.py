@@ -123,7 +123,7 @@ def c_outage_hit_defined():
     a.down = True
     t0 = time.monotonic()
     try:
-        s.get("u1")  # may serve stale or raise — must not hang or corrupt
+        s.get("u1")  # may serve stale or raise - must not hang or corrupt
     except authority.AuthorityDown:
         pass
     except Exception as e:

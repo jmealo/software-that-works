@@ -101,7 +101,7 @@ def c_overlap():
                                       "duration_minutes": 60, "guest": "g"})
 
     s.create(mk(10))  # occupies 10:00-11:00
-    # (hour, minute, should_conflict) — touching edges do NOT overlap
+    # (hour, minute, should_conflict) - touching edges do NOT overlap
     for h, m, want in [(10, 0, True),   # identical
                        (10, 30, True),  # 10:30-11:30 overlaps
                        (9, 30, True),   # 9:30-10:30 overlaps
@@ -202,7 +202,7 @@ def c_service_takes_parsed_types():
         return "raw dicts fail structurally (attribute access on parsed types)"
     except booking.InvalidRequest:
         raise AssertionError("service re-validates request data (boundary leaked inward)")
-    raise AssertionError("service accepted a raw dict — boundary not enforced structurally")
+    raise AssertionError("service accepted a raw dict - boundary not enforced structurally")
 
 
 for cid, fn in [("parse_valid", c_parse_valid),

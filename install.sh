@@ -1,5 +1,5 @@
 #!/bin/sh
-# stw-skills installer — installs the STW-7 skill set into every coding
+# stw-skills installer - installs the STW-7 skill set into every coding
 # assistant's skill directory it can find (Claude Code, Codex, Cursor,
 # OpenCode, Gemini CLI, ZCode, and anything using the ~/.agents convention).
 #
@@ -124,7 +124,7 @@ done
 
 # Install / uninstall ---------------------------------------------------------
 
-ours() { # $1 installed SKILL.md — true if it is one of ours
+ours() { # $1 installed SKILL.md - true if it is one of ours
     grep -q "^name: $1$" "$2" 2>/dev/null && grep -q "SSW 2026" "$2" 2>/dev/null
 }
 

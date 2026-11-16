@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""notes — tiny file-backed notes CLI (stdlib only).
+"""notes - tiny file-backed notes CLI (stdlib only).
 
 Notes live as NOTES_DIR/<slug>.txt: first line is the title, the rest is the
 body. A note's modified time is its file mtime.

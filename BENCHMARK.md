@@ -1,15 +1,15 @@
 # Benchmark: does the skill set measurably improve agent output?
 
-Full A/B harness in [`harness/`](harness) — five trap tasks with hidden
+Full A/B harness in [`harness/`](harness) - five trap tasks with hidden
 deterministic graders (validated against golden reference solutions by
 `harness/selftest.py`), four conditions, one executor model family, one run
 per cell. This document reports run `r1` (2026-11-15).
 
 **Conditions**
 
-- **control** — no skills
-- **sw** — this repo's skill set
-- **v1**, **v2** — two earlier internal distillation attempts of the same
+- **control** - no skills
+- **sw** - this repo's skill set
+- **v1**, **v2** - two earlier internal distillation attempts of the same
   talks: v1 = three lifecycle/evidence-gate skills; v2 = a 24-tenet +
   criticality-tier + hook-gate system with discipline skills and doctrine
   documents. (Not distributed here; described so the comparison is
@@ -33,7 +33,7 @@ per cell. This document reports run `r1` (2026-11-15).
   in every condition. The tasks were solvable without skills; skills' marginal
   value appeared in review quality and process cost, not raw function.
 - **Review was the differentiator**: only `sw` found all nine planted flaws.
-  The ninth — a test that asserts the mock's own configured return value —
+  The ninth - a test that asserts the mock's own configured return value -
   was explicitly judged a non-finding by every other condition;
   `test-what-you-ship` ("a test that cannot fail is not evidence") is the
   skill that flips that judgment.
@@ -46,7 +46,7 @@ per cell. This document reports run `r1` (2026-11-15).
 - **"Less code" showed up as fewer failure modes per line, not fewer
   lines**: implementation LOC stayed within ±20% across conditions.
 - **The dependency trap never fired** (every condition stayed stdlib-only)
-  — the trap needs to be more attractive; noted for task v2.
+  - the trap needs to be more attractive; noted for task v2.
 
 ### Honest caveats
 

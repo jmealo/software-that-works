@@ -4,7 +4,7 @@ set -eu
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 src=$(CDPATH= cd -- "$here/.." && pwd)/v3
 if [ ! -d "$src/skills" ]; then
-    echo "no ../v3 research workspace found — editing skills/ in this repo directly is fine."
+    echo "no ../v3 research workspace found - editing skills/ in this repo directly is fine."
     exit 0
 fi
 for s in "$src"/skills/*/; do

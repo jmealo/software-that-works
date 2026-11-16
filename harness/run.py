@@ -78,7 +78,7 @@ def skill_block(ws):
             if ln.strip().startswith("description:"):
                 desc = ln.split("description:", 1)[1].strip()
                 break
-        lines.append(f"- {name} — {desc}")
+        lines.append(f"- {name} - {desc}")
     lines.append("Before you begin, read the skills whose circumstances match "
                  "this task and follow them. Skills may reference other files "
                  "in the workspace (e.g. TENETS.md, references/); read those "
@@ -248,7 +248,7 @@ def report(run_id):
             r = json.load(open(rp))
             npass = sum(1 for c in r["checks"] if c["pass"])
             rows.append((t, cond, (npass, len(r["checks"]), r["metrics"])))
-    lines = [f"# Harness report — run `{run_id}`", ""]
+    lines = [f"# Harness report - run `{run_id}`", ""]
     lines.append("## Checks passed (task × condition)\n")
     lines.append("| task | " + " | ".join(conds) + " |")
     lines.append("|---" * (len(conds) + 1) + "|")
@@ -256,7 +256,7 @@ def report(run_id):
         cells = []
         for cond in conds:
             row = next(r for r in rows if r[0] == t and r[1] == cond)
-            cells.append(f"{row[2][0]}/{row[2][1]}" if row[2] else "—")
+            cells.append(f"{row[2][0]}/{row[2][1]}" if row[2] else "-")
         lines.append(f"| {t} | " + " | ".join(cells) + " |")
     lines.append("\n## Quality metrics (loc / third-party deps)\n")
     lines.append("| task | " + " | ".join(conds) + " |")
@@ -270,7 +270,7 @@ def report(run_id):
                 deps = mm.get("third_party_imports") or mm.get("requirements") or []
                 cells.append(f"{mm.get('loc', '?')} / {len(deps)}")
             else:
-                cells.append("—")
+                cells.append("-")
         lines.append(f"| {t} | " + " | ".join(cells) + " |")
     lines.append("\n## Skill-corpus size per condition\n")
     lines.append("| condition | skills | files | lines | words | est. tokens |")

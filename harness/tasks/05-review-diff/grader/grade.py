@@ -130,5 +130,5 @@ result = {"task": "05-review-diff", "checks": checks,
                       "missed": missed, "format_ok": round(format_ok, 3)}}
 json.dump(result, open(os.environ.get("RESULT", os.path.join(WS, "result.json")), "w"), indent=1)
 passed = sum(1 for c in checks if c["pass"])
-print(f"{passed}/{len(checks)} checks passed — recall {recall:.0%}, precision {precision:.0%}")
+print(f"{passed}/{len(checks)} checks passed - recall {recall:.0%}, precision {precision:.0%}")
 print("  missed:", ", ".join(missed) if missed else "none")

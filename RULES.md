@@ -1,4 +1,4 @@
-# The STW-7 — Software That Works, in seven rules
+# The STW-7 - Software That Works, in seven rules
 
 Distilled from the eleven talks at [Software Should Work 2026](https://softwareshould.work)
 ([recordings](https://www.youtube.com/@softwareshouldwork)). Each rule is a
@@ -16,7 +16,7 @@ matches. Cite them as `STW-7/<n>` (e.g. "STW-7/3: unbounded retry").
    → `single-authority-state`
 
 3. **Bound every amplifier.** Anywhere one event can create more than one
-   unit of work — retry, queue, fan-out, poll — name the bound, the behavior
+   unit of work - retry, queue, fan-out, poll - name the bound, the behavior
    at the bound, and who can see it. Queueing forever is the forbidden
    answer. → `bound-amplifiers`
 
@@ -25,7 +25,7 @@ matches. Cite them as `STW-7/<n>` (e.g. "STW-7/3: unbounded retry").
    → `dependency-cost`
 
 5. **Test what you ship.** Seams at the world's edges (clock, IO, network),
-   failure injected on demand, no test/prod divergence — and a test that
+   failure injected on demand, no test/prod divergence - and a test that
    cannot fail is not evidence. → `test-what-you-ship`
 
 6. **Survive the worst-case interleaving.** Collapse check-then-act into one
@@ -33,8 +33,8 @@ matches. Cite them as `STW-7/<n>` (e.g. "STW-7/3: unbounded retry").
    your threads; write the assumptions correctness depends on next to the
    code that depends on them. → `worst-case-interleaving`
 
-7. **Review for what fails, not what works.** Read the diff twice — once for
-   success, once for failure — silent failure first; a review that buries
+7. **Review for what fails, not what works.** Read the diff twice - once for
+   success, once for failure - silent failure first; a review that buries
    three real findings under thirty nits is a failed review.
    → `reliability-review`
 
@@ -42,11 +42,11 @@ The order is a build order: model the data, place the state, bound the work,
 count the dependencies, make it testable, survive concurrency, then review
 for failure.
 
-*Provenance (canonical links in the package's `CITATIONS.md`): rule 1 —
-Alexis King; rule 2 — Delaney Gillilan (Datastar) + Richard Hipp (SQLite's
-single-writer model); rule 3 — Lorin Hochstein + Marianne Bellotti; rule 4 —
-Richard Feldman; rule 5 — Richard Hipp + Hillel Wayne; rule 6 — Hillel Wayne
-+ Marianne Bellotti; rule 7 — composite, with the blast-radius item from Ray
+*Provenance (canonical links in the package's `CITATIONS.md`): rule 1 -
+Alexis King; rule 2 - Delaney Gillilan (Datastar) + Richard Hipp (SQLite's
+single-writer model); rule 3 - Lorin Hochstein + Marianne Bellotti; rule 4 -
+Richard Feldman; rule 5 - Richard Hipp + Hillel Wayne; rule 6 - Hillel Wayne
++ Marianne Bellotti; rule 7 - composite, with the blast-radius item from Ray
 Myers' "Code Worth Writing". Filip Pizlo (Fil-C) and John Murray (Nix) feed
 single notes; Andrew Kelley's "Don't Take the Black Pill" is deliberately out
 of scope (product ethics, not code).*

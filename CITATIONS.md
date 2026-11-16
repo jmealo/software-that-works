@@ -22,7 +22,7 @@ in canonical form (blog, book, project, docs), that link is given too.
 | How to Find Bugs in Systems That Don't Exist | Hillel Wayne | https://www.hillelwayne.com | `test-what-you-ship`, `worst-case-interleaving` |
 | Fil-C: Garbage In, Memory Safety Out! | Filip Pizlo | https://github.com/pizlo/filc | sanitizer/layering notes in `test-what-you-ship` |
 | Derivations to Deployments: Practical Nix in Production | John Murray | https://nixos.org | pinning/reproducibility note in `dependency-cost` |
-| Code Worth Writing | Ray Myers | — (see talk) | blast-radius item in `reliability-review`; layered verification |
+| Code Worth Writing | Ray Myers | - (see talk) | blast-radius item in `reliability-review`; layered verification |
 | Don't Take the Black Pill | Andrew Kelley | https://andrewkelley.me · https://ziglang.org | deliberately out of scope (product ethics, not code); noted in the package README |
 
 Also referenced in skill text: David D. Woods, *graceful extensibility* /
@@ -39,4 +39,4 @@ Computing: Logic or Biology" (2003); the Log4Shell advisory
   distills and attributes ideas; it does not reproduce talk text or slides.
   If you are one of the speakers above and want your citation adjusted or
   extended (e.g. a direct link to your talk recording or your own writeup),
-  please open an issue or PR — happy to fix.
+  please open an issue or PR - happy to fix.

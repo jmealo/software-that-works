@@ -28,7 +28,7 @@ Requirements:
    worker must never spin hot: with a persistently failing queue, respect the
    backoff/pause timing (no tight retry loop).
 4. A handler that raises: counted in `stats['handler_failures']`, message
-   disposition (ack or park) is your choice — document it — but the worker
+   disposition (ack or park) is your choice - document it - but the worker
    survives and keeps processing.
 5. A handler that hangs is abandoned after `handler_timeout` seconds; the
    worker keeps processing later messages.

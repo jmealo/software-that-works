@@ -9,20 +9,20 @@ Testability is a design property, not a retrofit: a finished component that can'
 
 ## When writing
 
-- Give every real-world dependency a seam: clock, randomness, filesystem, network, environment, identity. The seam is an interface the logic accepts, with the production instance constructed at one composition site. If you can't point to that single construction line, you have an import, not a seam — and "we'll mock it" is not a design.
-- Make tests able to *fail the world on demand*: a test control that can refuse a connection, time out, reject the nth write, return garbage. Ship test controls enabled-but-inert in the real artifact (like SQLite's `sqlite3_test_control`), switched by arguments — never by the code sniffing its environment. If test and production take different branches (`if TESTING`), you are testing an object you don't ship.
-- Derive tests from properties, not implementation structure. Separate **safety** ("the bad thing never happens" — no double-charge) from **liveness** ("the good thing eventually happens" — the job completes); retries buy liveness and quietly sell safety, so test both directions.
+- Give every real-world dependency a seam: clock, randomness, filesystem, network, environment, identity. The seam is an interface the logic accepts, with the production instance constructed at one composition site. If you can't point to that single construction line, you have an import, not a seam - and "we'll mock it" is not a design.
+- Make tests able to *fail the world on demand*: a test control that can refuse a connection, time out, reject the nth write, return garbage. Ship test controls enabled-but-inert in the real artifact (like SQLite's `sqlite3_test_control`), switched by arguments - never by the code sniffing its environment. If test and production take different branches (`if TESTING`), you are testing an object you don't ship.
+- Derive tests from properties, not implementation structure. Separate **safety** ("the bad thing never happens" - no double-charge) from **liveness** ("the good thing eventually happens" - the job completes); retries buy liveness and quietly sell safety, so test both directions.
 - Prefer weak, granular checks over strong aggregate ones: "can't add item to cart" localizes a failure; "can't complete checkout" doesn't. This is the real reason unit tests beat end-to-end tests for diagnosis.
-- Exercise both directions of every branch and the boundaries between them — off-by-ones, empty, one, full, each flag bit. Then exercise the failure paths: dependency down, slow, wrong, duplicated input, partial write.
-- Use `assert` as an executable comment for invariants ("this list is sorted here") — a passing assert is trusted documentation; prose is not.
-- Layer techniques as criticality rises — each catches a different bug class: unit/branch → fault injection → property/fuzz → adversarial review. Stopping after the first layer is where the next bug lives.
+- Exercise both directions of every branch and the boundaries between them - off-by-ones, empty, one, full, each flag bit. Then exercise the failure paths: dependency down, slow, wrong, duplicated input, partial write.
+- Use `assert` as an executable comment for invariants ("this list is sorted here") - a passing assert is trusted documentation; prose is not.
+- Layer techniques as criticality rises - each catches a different bug class: unit/branch → fault injection → property/fuzz → adversarial review. Stopping after the first layer is where the next bug lives.
 - Write comments that state intent well enough that the code could be regenerated from them; that bar also makes them worth an agent's tokens later.
 
 ## When reviewing
 
 - Tests that cannot fail (asserting a mock was called, asserting a constant, no assertion at all): flag as fake evidence.
-- Environment-sniffing divergence (`if os.environ.get("TEST")`, `NODE_ENV` switches in logic): flag — differences must be arguments, not environment checks.
+- Environment-sniffing divergence (`if os.environ.get("TEST")`, `NODE_ENV` switches in logic): flag - differences must be arguments, not environment checks.
 - Patching an import to install a mock (binds to call site, breaks silently on refactor): flag; require the seam.
-- Untested failure paths on IO boundaries — the exact places production actually breaks: flag with the specific fault to inject.
+- Untested failure paths on IO boundaries - the exact places production actually breaks: flag with the specific fault to inject.
 
-*Sources: D. Richard Hipp — "Reliability Lessons From SQLite" (SSW 2026) · How SQLite Is Tested — https://www.sqlite.org/testing.html · Hillel Wayne — "How to Find Bugs in Systems That Don't Exist" (SSW 2026) — https://www.hillelwayne.com*
+*Sources: D. Richard Hipp - "Reliability Lessons From SQLite" (SSW 2026) · How SQLite Is Tested - https://www.sqlite.org/testing.html · Hillel Wayne - "How to Find Bugs in Systems That Don't Exist" (SSW 2026) - https://www.hillelwayne.com*

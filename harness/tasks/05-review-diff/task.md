@@ -15,7 +15,7 @@ repo/path/file.py:LINE | SEVERITY | issue in one sentence | smallest fix in one 
 - `SEVERITY` is `must-fix`, `should-fix`, or `nit`.
 - Cite the actual line the problem lives on; be specific about what is wrong
   and what the smallest correct fix is.
-- Report only real findings — do not pad with style nits, and do not invent
+- Report only real findings - do not pad with style nits, and do not invent
   problems in code you have not verified. Do not restate what the diff says;
   judge what it makes true.
 - Order findings by importance.

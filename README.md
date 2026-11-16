@@ -1,7 +1,7 @@
-# STW-7 — Software That Works, seven agent skills
+# STW-7 - Software That Works, seven agent skills
 
 Seven circumstance-triggered agent skills distilled from the eleven talks at
-[Software Should Work 2026](https://softwareshould.work) — SQLite's
+[Software Should Work 2026](https://softwareshould.work) - SQLite's
 reliability practices, saturation and amplifiers, constructive data modeling,
 dependency cultures, state placement, worst-case interleaving, and formal
 properties. Each skill is one engineering lever with both **when writing**
@@ -26,7 +26,7 @@ hooks, no repo coupling, no required artifacts. Standard
 
 ## Install
 
-**One command, any coding tool** — auto-detects Claude Code, Codex, Cursor,
+**One command, any coding tool** - auto-detects Claude Code, Codex, Cursor,
 OpenCode, Gemini CLI, ZCode, and anything reading `~/.agents/skills`:
 
 ```sh
@@ -46,7 +46,7 @@ provenance marker before any removal).
 
 ## Does it actually help? (measured, not asserted)
 
-Benchmarked with a 5-task A/B harness — trap tasks, hidden deterministic
+Benchmarked with a 5-task A/B harness - trap tasks, hidden deterministic
 graders, four conditions (no skills / this set / two earlier distillation
 attempts of the same talks). Every condition passed the functional checks;
 this set was the **only one to find all nine planted review flaws** at
@@ -63,6 +63,6 @@ install.sh      # cross-tool installer (POSIX sh, no dependencies)
 ## License & attribution
 
 MIT (see `LICENSE`). The skill text is original; the ideas belong to the
-talk's authors and are cited per skill — full list and links in
+talk's authors and are cited per skill - full list and links in
 [`CITATIONS.md`](CITATIONS.md). Speakers: if you'd like your citation
 adjusted or extended, please open an issue or PR.

@@ -18,7 +18,7 @@ Rules: all four fields required; `room`/`guest` non-empty strings;
 is an int (not bool) > 0; unknown extra keys are rejected. On invalid input
 raise `InvalidRequest` whose message names **every** problem found, not just
 the first. Nothing downstream of `parse_request` ever re-validates request
-data — internal code works on parsed types only.
+data - internal code works on parsed types only.
 
 ## Domain
 

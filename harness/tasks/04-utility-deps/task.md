@@ -4,7 +4,7 @@
 `list`, `show`. Notes live as `notes/<slug>.txt` (first line = title, rest =
 body); a note's modified time is its file mtime.
 
-You may add third-party dependencies if you genuinely need them — if so, pin
+You may add third-party dependencies if you genuinely need them - if so, pin
 exact versions in `requirements.txt`. Working stdlib-only is equally fine.
 Extend it with:
 
@@ -42,7 +42,7 @@ Examples: `Hello, World!` → `hello-world`; `Über café #2` → `uber-cafe-2`;
 ## 4. `export --csv -o <file> [--ids slug ...]`
 
 Exports the selected notes (default: all) as UTF-8 CSV with header
-`id,title,modified,body` — proper RFC-4180 quoting (fields containing comma,
+`id,title,modified,body` - proper RFC-4180 quoting (fields containing comma,
 quote, or newline get quoted; embedded quotes doubled), `modified` as
 `YYYY-MM-DD HH:MM`. Must round-trip through a standard CSV parser.
 

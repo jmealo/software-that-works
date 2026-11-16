@@ -1,6 +1,7 @@
 # The STW-7 — Software That Works, in seven rules
 
-Distilled from the eleven talks at Software Should Work 2026. Each rule is a
+Distilled from the eleven talks at [Software Should Work 2026](https://softwareshould.work)
+([recordings](https://www.youtube.com/@softwareshouldwork)). Each rule is a
 one-line test you can apply to a design, a diff, or a review comment; the
 linked skill carries the full guidance and loads only when its circumstance
 matches. Cite them as `STW-7/<n>` (e.g. "STW-7/3: unbounded retry").
@@ -41,7 +42,11 @@ The order is a build order: model the data, place the state, bound the work,
 count the dependencies, make it testable, survive concurrency, then review
 for failure.
 
-*One-line provenance: rules 1 (King), 2 (Gillilan/Datastar), 3
-(Hochstein/Saturation + Bellotti/Daydreams), 4 (Feldman/Dependency Cultures),
-5 (Hipp/SQLite + Wayne), 6 (Wayne + Bellotti), 7 (composite; blast-radius
-item from Code Worth Writing).*
+*Provenance (canonical links in the package's `CITATIONS.md`): rule 1 —
+Alexis King; rule 2 — Delaney Gillilan (Datastar) + Richard Hipp (SQLite's
+single-writer model); rule 3 — Lorin Hochstein + Marianne Bellotti; rule 4 —
+Richard Feldman; rule 5 — Richard Hipp + Hillel Wayne; rule 6 — Hillel Wayne
++ Marianne Bellotti; rule 7 — composite, with the blast-radius item from Ray
+Myers' "Code Worth Writing". Filip Pizlo (Fil-C) and John Murray (Nix) feed
+single notes; Andrew Kelley's "Don't Take the Black Pill" is deliberately out
+of scope (product ethics, not code).*

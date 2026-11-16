@@ -24,4 +24,4 @@ A dependency is not code you don't have to write; it's code you have to trust fo
 - A wrapped dependency imported directly from all over the codebase instead of through its seam: flag the bypass.
 - Auto-update PRs merged without a stated reason: flag as risk added, not risk removed.
 
-*Source: Richard Feldman, "Dependency Cultures" (SSW 2026); supply-chain data cited therein (event-stream, Log4Shell, ~500k malicious packages in 2024).*
+*Sources: Richard Feldman — "Dependency Cultures" (SSW 2026) · Roc — https://www.roc-lang.org · minimal version selection — https://research.swtch.com/vgo-mvs · the event-stream incident — https://github.com/dominictarr/event-stream/issues/116*

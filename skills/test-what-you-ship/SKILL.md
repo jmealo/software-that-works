@@ -25,4 +25,4 @@ Testability is a design property, not a retrofit: a finished component that can'
 - Patching an import to install a mock (binds to call site, breaks silently on refactor): flag; require the seam.
 - Untested failure paths on IO boundaries — the exact places production actually breaks: flag with the specific fault to inject.
 
-*Source: D. Richard Hipp, "Reliability Lessons From SQLite" (SSW 2026), incl. DO-178B's "test the delivered object code"; Hillel Wayne, "How to Find Bugs in Systems That Don't Exist" (SSW 2026).*
+*Sources: D. Richard Hipp — "Reliability Lessons From SQLite" (SSW 2026) · How SQLite Is Tested — https://www.sqlite.org/testing.html · Hillel Wayne — "How to Find Bugs in Systems That Don't Exist" (SSW 2026) — https://www.hillelwayne.com*

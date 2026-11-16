@@ -22,4 +22,4 @@ Concurrency bugs are design bugs with a schedule. Before writing concurrent or d
 - "Should never happen" or "only one worker runs this" in concurrent code, asserted rather than enforced: flag the assumption that must be written down or made structural.
 - Unlocked read-modify-write on shared state, and trusting client-side ordering: flag.
 
-*Source: Hillel Wayne, "How to Find Bugs in Systems That Don't Exist" (SSW 2026); Marianne Bellotti, "System Daydreams" (SSW 2026).*
+*Sources: Hillel Wayne — "How to Find Bugs in Systems That Don't Exist" (SSW 2026) — https://www.hillelwayne.com · Marianne Bellotti — "System Daydreams and Logarithmic Colored Glasses" (SSW 2026) — https://nostarch.com/kill-it-fire*

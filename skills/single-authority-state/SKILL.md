@@ -23,4 +23,4 @@ Every fact gets exactly one authoritative home — the component that decides it
 - UI or API responses asserting success before the authoritative write confirms: flag as a pending-state omission.
 - "Sync" code that copies A to B without saying which direction wins on conflict: flag — that's the line that decides, silently.
 
-*Source: Delaney Gillilan, "Put State in the Right Place" (SSW 2026); SQLite's single-writer model (Hipp).*
+*Sources: Delaney Gillilan — "Put State in the Right Place" (SSW 2026) · Datastar — https://data-star.dev · single-writer model: D. Richard Hipp, SQLite — https://www.sqlite.org*

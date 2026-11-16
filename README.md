@@ -1,12 +1,14 @@
 # STW-7 — Software That Works, seven agent skills
 
 Seven circumstance-triggered agent skills distilled from the eleven talks at
-[Software Should Work 2026](https://softwareshouldwork.com) (SQLite, Saturation,
-Constructive Data Modeling, Dependency Cultures, Put State in the Right Place,
-…). Each skill is one engineering lever with both **when writing** and
-**when reviewing** sections, so the same set improves implementation and code
-review. [`RULES.md`](RULES.md) is the human one-pager with citation form
-`STW-7/<n>`.
+[Software Should Work 2026](https://softwareshould.work) — SQLite's
+reliability practices, saturation and amplifiers, constructive data modeling,
+dependency cultures, state placement, worst-case interleaving, and formal
+properties. Each skill is one engineering lever with both **when writing**
+and **when reviewing** sections, so the same set improves implementation and
+code review. [`RULES.md`](RULES.md) is the human one-pager with citation
+form `STW-7/<n>`; [`CITATIONS.md`](CITATIONS.md) maps every principle to its
+talk and author.
 
 | # | Rule | Skill |
 |---|---|---|
@@ -19,49 +21,48 @@ review. [`RULES.md`](RULES.md) is the human one-pager with citation form
 | 7 | Review for what fails, not what works | `reliability-review` |
 
 ~5K tokens total; a typical task loads one to three skills. No router, no
-hooks, no repo coupling, no required artifacts.
+hooks, no repo coupling, no required artifacts. Standard
+[Agent Skills](https://agentskills.io) format.
 
 ## Install
 
-**Any coding tool, one command** (auto-detects Claude Code, Codex, Cursor,
-OpenCode, Gemini CLI, ZCode, and anything using `~/.agents/skills`):
+**One command, any coding tool** — auto-detects Claude Code, Codex, Cursor,
+OpenCode, Gemini CLI, ZCode, and anything reading `~/.agents/skills`:
 
 ```sh
-git clone https://github.com/YOU/stw-skills && cd stw-skills && ./install.sh
+git clone https://github.com/jmealo/stw-skills && cd stw-skills && ./install.sh
 ```
 
-Options: `--list`, `--tool claude`, `--project <repo>`, `--dir <path>`,
-`--dry-run`, `--force`, `--uninstall`. Idempotent; never overwrites skills it
-didn't install (the 7 names are owned, verified by frontmatter + provenance
-marker before any removal).
-
-**Via the open [skills CLI](https://github.com/vercel-labs/skills)** (once
-this repo is on GitHub — the `skills/` layout is already compatible):
+Or with the open [skills CLI](https://github.com/vercel-labs/skills):
 
 ```sh
-npx skills add YOU/stw-skills
+npx skills add jmealo/stw-skills
 ```
 
-## What it changes (measured)
+Installer options: `--list`, `--tool claude`, `--project <repo>`,
+`--dir <path>`, `--dry-run`, `--force`, `--uninstall`. Idempotent; never
+touches skills it didn't install (ownership is verified by frontmatter and
+provenance marker before any removal).
 
-Benchmarked with a 5-task A/B harness (trap tasks, hidden deterministic
-graders, four conditions: no skills / this set / two earlier distillations):
-functional checks were passed by every condition, but this set was the only
-one to find all nine planted review flaws (others called the vacuous-test
-flaw a non-finding), at ~⅓ the token cost of the tenets-and-artifacts
-approach. Harness and full comparison: `../v3/harness/`, `../v3/REPORT.md`.
+## Does it actually help? (measured, not asserted)
 
-## Layout
+Benchmarked with a 5-task A/B harness — trap tasks, hidden deterministic
+graders, four conditions (no skills / this set / two earlier distillation
+attempts of the same talks). Every condition passed the functional checks;
+this set was the **only one to find all nine planted review flaws** at
+**~⅓ the token cost** of the tenets-and-gates approach.
+Numbers, caveats, and how to rerun: [`BENCHMARK.md`](BENCHMARK.md).
 
 ```
-skills/<name>/SKILL.md   # the seven skills (standard Agent Skills format)
-RULES.md                 # STW-7 one-pager (human index)
-install.sh               # cross-tool installer (POSIX sh, no deps)
-refresh.sh               # re-sync skills/ + RULES.md from ../v3 (source of truth)
+harness/        # the A/B harness: trap tasks, hidden graders, golden solutions
+RULES.md        # STW-7 one-pager (human index)
+CITATIONS.md    # talks, speakers, canonical links
+install.sh      # cross-tool installer (POSIX sh, no dependencies)
 ```
 
-`../v3/` holds the research artifacts: provenance (talk → skill), the
-effectiveness harness, and the comparison report. Skills there are the source
-of truth; run `./refresh.sh` after editing them.
+## License & attribution
 
-License: MIT.
+MIT (see `LICENSE`). The skill text is original; the ideas belong to the
+talk's authors and are cited per skill — full list and links in
+[`CITATIONS.md`](CITATIONS.md). Speakers: if you'd like your citation
+adjusted or extended, please open an issue or PR.

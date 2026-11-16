@@ -28,4 +28,4 @@ Model data so the values you don't want cannot be constructed, instead of constr
 Before: `Booking(start: dt, end: dt, status: str)` — every caller checks `end > start` and spells the status right, some forget.
 After: `Booking(start: dt, duration: td, status: BookingStatus)` — an invalid range or bad status cannot be constructed; both checks are deleted everywhere.
 
-*Source: Alexis King, "The Unreasonable Effectiveness of Constructive Data Modeling" (SSW 2026); "Parse, Don't Validate".*
+*Sources: Alexis King — "The Unreasonable Effectiveness of Constructive Data Modeling" (SSW 2026) · "Parse, Don't Validate" — https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/*

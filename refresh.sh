@@ -3,7 +3,10 @@
 set -eu
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 src=$(CDPATH= cd -- "$here/.." && pwd)/v3
-[ -d "$src/skills" ] || { echo "v3 source not found at $src" >&2; exit 1; }
+if [ ! -d "$src/skills" ]; then
+    echo "no ../v3 research workspace found — editing skills/ in this repo directly is fine."
+    exit 0
+fi
 for s in "$src"/skills/*/; do
     name=$(basename "$s")
     rm -rf "$here/skills/$name"

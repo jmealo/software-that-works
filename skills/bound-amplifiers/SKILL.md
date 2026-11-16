@@ -24,4 +24,4 @@ An amplifier is any mechanism where one event creates more than one unit of work
 - Fan-out without a stated worst-case product, missing deadlines, polling that scales with client count: flag.
 - A limit with no signal when it's hit is unmeasured, not bounded: flag the missing counter.
 
-*Source: Lorin Hochstein, "Saturation" (SSW 2026); Marianne Bellotti, "System Daydreams" (SSW 2026).*
+*Sources: Lorin Hochstein — "Saturation: How Your Software Will Fail at Scale" (SSW 2026) · awesome-limits — https://github.com/lorinhochstein/awesome-limits · Marianne Bellotti — "System Daydreams and Logarithmic Colored Glasses" (SSW 2026) — https://nostarch.com/kill-it-fire*

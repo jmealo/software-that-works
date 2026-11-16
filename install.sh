@@ -5,14 +5,20 @@
 #
 # Usage:
 #   ./install.sh                # install into all detected tools (user-level)
+#   ./install.sh --instructions # also add a "load the skills" block to each
+#                               # tool's global instruction file (CLAUDE.md,
+#                               # AGENTS.md, GEMINI.md) - this is what makes
+#                               # skill loading near-guaranteed
 #   ./install.sh --list         # show detected targets, install nothing
 #   ./install.sh --tool claude  # only one tool (repeatable: --tool codex ...)
 #   ./install.sh --project DIR  # project-level install (DIR/.claude/skills,
-#                               # DIR/.agents/skills, DIR/.zcode/skills)
+#                               # DIR/.agents/skills, DIR/.zcode/skills; with
+#                               # --instructions also DIR/AGENTS.md, CLAUDE.md,
+#                               # .cursor/rules/stw7.mdc)
 #   ./install.sh --dir PATH     # install into an arbitrary skills directory
 #   ./install.sh --dry-run      # show what would happen
 #   ./install.sh --force        # overwrite existing (differing) copies
-#   ./install.sh --uninstall    # remove STW-7 skills from all detected tools
+#   ./install.sh --uninstall    # remove STW-7 skills and instruction blocks
 #
 # Zero dependencies, POSIX sh. Idempotent: identical copies are skipped.
 
@@ -29,6 +35,7 @@ EXTRA_DIR=""
 DRY_RUN=0
 FORCE=0
 UNINSTALL=0
+INSTRUCTIONS=0
 
 # tool_name:target_dir pairs (user-level). A target is used only when its
 # parent agent directory already exists, so we never litter new dotdirs.
@@ -40,7 +47,98 @@ zcode:$HOME/.zcode/skills
 gemini:$HOME/.gemini/skills
 opencode:$HOME/.config/opencode/skills"
 
-usage() { sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
+usage() { sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
+
+# Instruction-file block ------------------------------------------------------
+# Skills load when an agent judges their descriptions relevant - best effort.
+# Instruction files (CLAUDE.md / AGENTS.md / GEMINI.md / .cursor rules) are
+# loaded into EVERY session unconditionally, so a pointer here is what makes
+# skill loading near-guaranteed. The block is marked and idempotent.
+
+INSTR_BEGIN='<!-- BEGIN stw-skills (managed by stw-skills/install.sh; safe to delete) -->'
+INSTR_END='<!-- END stw-skills -->'
+INSTR_BODY='## STW-7 reliability skills
+
+Before writing or reviewing code, read the matching installed skill (each is
+one short file) and follow it:
+unrepresentable-states (data models, validation), single-authority-state
+(caches, sync, copies of data), bound-amplifiers (retries, queues, fan-out,
+polling, timeouts), dependency-cost (adding or updating packages),
+test-what-you-ship (tests and testability), worst-case-interleaving
+(concurrency, message handling), reliability-review (reviewing any diff).
+If none matches, proceed without them.'
+
+# tool:instruction-file pairs (global). Used only when the agent dir exists.
+INSTR_TARGETS="claude:$HOME/.claude/CLAUDE.md
+codex:$HOME/.codex/AGENTS.md
+agents:$HOME/.agents/AGENTS.md
+cursor:$HOME/.cursor/AGENTS.md
+zcode:$HOME/.zcode/AGENTS.md
+gemini:$HOME/.gemini/GEMINI.md
+opencode:$HOME/.config/opencode/AGENTS.md"
+
+add_block() { # $1 file
+    if grep -q 'BEGIN stw-skills' "$1" 2>/dev/null; then
+        echo "  up-to-date   $1"
+        return
+    fi
+    if [ "$DRY_RUN" = 1 ]; then
+        echo "  would add block to $1"
+        return
+    fi
+    mkdir -p "$(dirname "$1")"
+    printf '\n%s\n%s\n%s\n' "$INSTR_BEGIN" "$INSTR_BODY" "$INSTR_END" >> "$1"
+    echo "  added block  $1"
+}
+
+remove_block() { # $1 file
+    if [ ! -f "$1" ] || ! grep -q 'BEGIN stw-skills' "$1" 2>/dev/null; then
+        return
+    fi
+    if [ "$DRY_RUN" = 1 ]; then
+        echo "  would remove block from $1"
+        return
+    fi
+    sed -i.bak '/BEGIN stw-skills/,/END stw-skills/d' "$1" && rm -f "$1.bak"
+    printf '%s\n' "$(cat "$1")" > "$1"
+    echo "  removed block from $1"
+}
+
+do_instructions() {
+    echo "[instructions]"
+    if [ -n "$PROJECT_DIR" ]; then
+        if [ "$UNINSTALL" = 1 ]; then
+            remove_block "$PROJECT_DIR/AGENTS.md"
+            remove_block "$PROJECT_DIR/CLAUDE.md"
+            remove_block "$PROJECT_DIR/.cursor/rules/stw7.mdc"
+        else
+            add_block "$PROJECT_DIR/AGENTS.md"
+            add_block "$PROJECT_DIR/CLAUDE.md"
+            if [ "$DRY_RUN" = 1 ]; then
+                echo "  would add rule  $PROJECT_DIR/.cursor/rules/stw7.mdc"
+            else
+                mkdir -p "$PROJECT_DIR/.cursor/rules"
+                printf -- '---\ndescription: STW-7 reliability skills\nalwaysApply: true\n---\n%s\n' "$INSTR_BODY" > "$PROJECT_DIR/.cursor/rules/stw7.mdc"
+                echo "  added rule    $PROJECT_DIR/.cursor/rules/stw7.mdc"
+            fi
+        fi
+        return
+    fi
+    IFS='
+'
+    for line in $INSTR_TARGETS; do
+        [ -n "$line" ] || continue
+        file=${line#*:}
+        if [ -d "$(dirname "$file")" ]; then
+            if [ "$UNINSTALL" = 1 ]; then
+                remove_block "$file"
+            else
+                add_block "$file"
+            fi
+        fi
+    done
+    unset IFS
+}
 
 while [ $# -gt 0 ]; do
     case "$1" in
@@ -50,6 +148,7 @@ while [ $# -gt 0 ]; do
         --dir) EXTRA_DIR=$2; shift 2 ;;
         --dry-run) DRY_RUN=1; shift ;;
         --force) FORCE=1; shift ;;
+        --instructions) INSTRUCTIONS=1; shift ;;
         --uninstall) UNINSTALL=1; shift ;;
         -h|--help) usage ;;
         *) echo "unknown option: $1" >&2; usage 1 >&2 ;;
@@ -125,7 +224,8 @@ done
 # Install / uninstall ---------------------------------------------------------
 
 ours() { # $1 installed SKILL.md - true if it is one of ours
-    grep -q "^name: $1$" "$2" 2>/dev/null && grep -q "SSW 2026" "$2" 2>/dev/null
+    grep -q "^name: $1$" "$2" 2>/dev/null \
+        && grep -qE "SSW 2026|Software Should Work 2026" "$2" 2>/dev/null
 }
 
 changed=0; skipped=0; installed=0; removed=0
@@ -175,6 +275,10 @@ for line in $targets; do
     done
 done
 unset IFS
+
+if [ "$INSTRUCTIONS" = 1 ] || [ "$UNINSTALL" = 1 ]; then
+    do_instructions
+fi
 
 if [ "$UNINSTALL" = 1 ]; then
     echo "done: removed $removed skill-directories."

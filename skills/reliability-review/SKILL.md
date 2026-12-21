@@ -20,6 +20,6 @@ Read the diff twice: once for what it does when everything works, once for what 
 
 ## Output contract
 
-One finding per line: `path:line | must-fix | what is true that shouldn't be | the smallest change that fixes it`. "Must-fix" = ships a reliability bug or blocks rollback; everything else is "should-fix" or "nit" - and nits go in one summary line at the end, not one per finding. Verify each claim in the code before writing it; cite the line. If you found nothing in a category after checking it, say so in one line - a checked-quiet category is information, an unchecked one is a hole.
+When the review request gives an output schema, severity definitions or summary rules, follow them; do not introduce another response format, and do not add commentary for categories that had no findings. When it gives none, write one finding per line: `path:line | must-fix|should-fix|nit | what is true that shouldn't be | the smallest change that fixes it`. "Must-fix" = ships a reliability bug or blocks rollback; nits go in one summary line at the end, not one per finding. Either way, verify each claim in the code before writing it, and cite the file and line.
 
 *A composite of the Software Should Work 2026 talks (Hipp, Hochstein, Wayne, King, Feldman, Bellotti, Myers) - full talk list and links: CITATIONS.md in the package root.*

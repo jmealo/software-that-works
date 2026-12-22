@@ -1,0 +1,12 @@
+{
+  "name": "software-that-works",
+  "description": "Software That Works reliability skills",
+  "owner": { "name": "jmealo" },
+  "plugins": [
+    {
+      "name": "stw",
+      "source": "./",
+      "description": "Seven reliability skills for writing and reviewing code"
+    }
+  ]
+}

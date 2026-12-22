@@ -1,0 +1,5 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "stw",
+  "description": "Software That Works: seven reliability skills for writing and reviewing code, distilled from Software Should Work 2026"
+}

@@ -1,0 +1,8 @@
+{
+  "name": "stw",
+  "description": "Software That Works: seven reliability skills for writing and reviewing code, distilled from Software Should Work 2026",
+  "author": { "name": "jmealo" },
+  "homepage": "https://github.com/jmealo/software-that-works",
+  "repository": "https://github.com/jmealo/software-that-works",
+  "license": "MIT"
+}

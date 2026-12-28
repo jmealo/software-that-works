@@ -20,7 +20,7 @@ Testability is a design property, not a retrofit: a finished component that can'
 
 ## When reviewing
 
-- Tests that cannot fail (asserting only that a mock was called or returned what the test configured it to return, asserting a constant, no assertion at all): flag as fake evidence. Exception: when the call is the behavior (a message sent, a charge made, a call that must not happen), assert its arguments and count.
+- Tests that cannot fail (asserting only that a mock was called or returned what the test configured it to return, asserting a constant, no assertion at all): flag as fake evidence. Exception: when the call is the behavior (a message sent, a charge made), assert its count, and its arguments against values written in the test, not computed by the code under test. For a call that must not happen, assert zero calls.
 - Environment-sniffing divergence (`if os.environ.get("TEST")`, `NODE_ENV` switches in logic): flag - differences must be arguments, not environment checks.
 - Patching an import to install a mock (binds to call site, breaks silently on refactor): flag; require the seam.
 - Untested failure paths on IO boundaries - the exact places production actually breaks: flag with the specific fault to inject.
